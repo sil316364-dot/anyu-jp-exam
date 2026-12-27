@@ -922,7 +922,7 @@
     <nav class="mode-tabs" aria-label="學習模式">
       <button class="mode-tab active" data-mode="translate" type="button">
         中翻日實戰
-        <span class="tab-sub">42題・拼組＋自測</span>
+        <span class="tab-sub">42題・打字／拼組切換</span>
       </button>
       <button class="mode-tab" data-mode="drill" type="button">
         助詞變化快刷
@@ -944,7 +944,7 @@
     <div class="footer-bar">
       <span>進度與錯題本自動儲存在這台 iPad / 瀏覽器中</span>
       <div>
-        <button class="footer-link" id="openCareManual" type="button">偷偷抽一張加油紙條</button>
+        <button class="footer-link" id="openCareManual" type="button">偷偷抽一張管制的加油紙條</button>
         <button class="footer-link" id="resetProgressBtn" type="button">重置學習紀錄</button>
       </div>
     </div>
@@ -972,6 +972,7 @@
         mode: "translate",
         showFurigana: true,
         // Filters for translate mode
+        tInputMode: "type", // "type" (打字/紙筆盲寫) | "tiles" (語塊拼組)
         tLesson: "全部",
         tLevel: "全部",
         tOnlyWrong: false,
@@ -1127,6 +1128,11 @@
         const filterHtml = `
           <div class="filter-panel">
             <div class="filter-row">
+              <span class="filter-label">模式</span>
+              <button class="chip ${state.tInputMode === "type" ? "active" : ""}" data-tmode="type" type="button">打字／紙筆實戰（無提示）</button>
+              <button class="chip ${state.tInputMode === "tiles" ? "active" : ""}" data-tmode="tiles" type="button">語塊拼組模式（暖身）</button>
+            </div>
+            <div class="filter-row">
               <span class="filter-label">課別</span>
               ${lessons.map(l => `<button class="chip ${state.tLesson === l ? "active" : ""}" data-tlesson="${l}" type="button">${l}</button>`).join("")}
             </div>
@@ -1176,25 +1182,32 @@
               <strong>教授出題重點提示：</strong>${item.hint}
             </div>
 
-            <div class="builder-section">
-              <div class="builder-header">
-                <span>點選語塊拼組日文（也可直接用紙筆寫完再對答案）</span>
-                <button class="btn btn-sm" id="clearTilesBtn" type="button">清空重拼</button>
+            ${state.tInputMode === "tiles" ? `
+              <div class="builder-section">
+                <div class="builder-header">
+                  <span>語塊拼組模式：依序點選下方日文詞塊組出完整句子</span>
+                  <button class="btn btn-sm" id="clearTilesBtn" type="button">清空重拼</button>
+                </div>
+                <div class="builder-answer-zone" id="answerZone">
+                  <span class="builder-placeholder">點下方日文詞塊依序組出句子…</span>
+                </div>
+                <div class="tile-pool" id="tilePool">
+                  ${shuffledTiles.map((t, i) => `<button class="tile" type="button" data-pool-idx="${i}" data-text="${encodeURIComponent(t.text)}">${t.text}</button>`).join("")}
+                </div>
+                <div class="builder-status" id="builderStatus"></div>
               </div>
-              <div class="builder-answer-zone" id="answerZone">
-                <span class="builder-placeholder">點下方日文詞塊依序組出句子…</span>
+            ` : `
+              <div class="builder-section">
+                <div class="builder-header">
+                  <span>打字／紙筆實戰模式：不提供語塊提示，直接翻譯最貼近考場！</span>
+                </div>
+                <textarea class="type-input" id="jpTypeInput" rows="2" placeholder="用 iPad 日文鍵盤輸入，或直接寫在紙上／GoodNotes 再點下方對答案…" autocomplete="off" style="resize:vertical;margin-bottom:0;"></textarea>
               </div>
-              <div class="tile-pool" id="tilePool">
-                ${shuffledTiles.map((t, i) => `<button class="tile" type="button" data-pool-idx="${i}" data-text="${encodeURIComponent(t.text)}">${t.text}</button>`).join("")}
-              </div>
-              <div class="builder-status" id="builderStatus"></div>
-            </div>
-
-            <input type="text" class="type-input" id="jpTypeInput" placeholder="選填：也可以直接用 iPad 鍵盤輸入或手寫輸入練習…" autocomplete="off" />
+            `}
 
             <div class="btn-row">
               <button class="btn btn-ghost" id="showHintBtn" type="button">文法提示</button>
-              <button class="btn btn-ghost" id="checkTilesBtn" type="button">檢查拼組</button>
+              ${state.tInputMode === "tiles" ? `<button class="btn btn-ghost" id="checkTilesBtn" type="button">檢查拼組</button>` : ""}
               <button class="btn btn-primary" id="revealAnsBtn" type="button">看標準答案與解析</button>
             </div>
 
@@ -1236,7 +1249,9 @@
         `;
 
         bindTranslateFilterEvents();
-        bindTileBuilder(item, shuffledTiles);
+        if (state.tInputMode === "tiles") {
+          bindTileBuilder(item, shuffledTiles);
+        }
 
         document.getElementById("showHintBtn").onclick = () => {
           document.getElementById("hintBox").classList.toggle("show");
@@ -1269,6 +1284,12 @@
       }
 
       function bindTranslateFilterEvents() {
+        document.querySelectorAll("[data-tmode]").forEach(btn => {
+          btn.onclick = () => {
+            state.tInputMode = btn.getAttribute("data-tmode");
+            render();
+          };
+        });
         document.querySelectorAll("[data-tlesson]").forEach(btn => {
           btn.onclick = () => {
             state.tLesson = btn.getAttribute("data-tlesson");
@@ -1610,10 +1631,10 @@
               render();
               setTimeout(() => {
                 showCarePopup({
-                  tag: "模擬考完賽！",
+                  tag: "管制的模擬考完賽賀禮！",
                   title: "整份 15 題模擬考都寫完了，超強！",
                   body: "寫完一整份模擬考真的超耗腦力，快去喝口水休息一下！不管幾分，錯的地方現在補起來，考試那天一定穩穩過關。",
-                  sign: "— 超為你驕傲的男友"
+                  sign: "— 超為你驕傲的 管制"
                 });
               }, 350);
             } else {
