@@ -9,29 +9,44 @@
   <title>安余的日文中翻日特訓帳｜第5課～第9課</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F8FB;
+      --bg: #F3F5F8;
+      --dot: #D7DFEA;
       --surface: #FFFFFF;
-      --surface-soft: #F0F4F9;
-      --border: #DCE3EE;
-      --ink: #1C2838;
-      --ink-muted: #5A6B82;
+      --surface-soft: #F4F7FB;
+      --border: #E0E6F0;
+      --border-strong: #C9D3E3;
+      --ink: #182433;
+      --ink-muted: #586A80;
       --indigo: #1E3A5F;
+      --indigo-mid: #2C5282;
       --indigo-light: #EAF0F8;
-      --indigo-hover: #162D4B;
-      --red-pen: #C84B31;
-      --red-soft: #FDF2EF;
-      --matcha: #2E7D5B;
-      --matcha-soft: #EDF7F2;
-      --amber: #B26A00;
+      --indigo-hover: #142A47;
+      --red-pen: #C4422B;
+      --red-soft: #FDF2F0;
+      --red-border: #F2CCC4;
+      --matcha: #246F50;
+      --matcha-soft: #ECF7F2;
+      --matcha-border: #B5DFCD;
+      --amber: #A45D00;
       --amber-soft: #FFF8EB;
-      --care-accent: #C95B72;
-      --care-bg: #FFF6F8;
-      --care-border: #F5D0D8;
-      --radius: 14px;
-      --radius-sm: 10px;
+      --amber-border: #EED5A4;
+      --care-accent: #C0506B;
+      --care-ink: #521E2C;
+      --care-bg: #FFF9FA;
+      --care-border: #F2CCD6;
+      /* Traditional Japanese pigment per lesson */
+      --l5: #1E3A5F;
+      --l6: #265C82;
+      --l7: #246A59;
+      --l8: #A65233;
+      --l9: #69467A;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-card: 0 1px 2px rgba(20, 36, 58, 0.04), 0 14px 32px -12px rgba(20, 36, 58, 0.09);
+      --shadow-sm: 0 2px 8px -2px rgba(20, 36, 58, 0.07);
     }
 
     * {
@@ -42,7 +57,9 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--ink);
       font-family: 'Noto Sans TC', 'Noto Sans JP', 'Hiragino Sans', 'PingFang TC', sans-serif;
       font-size: 18px;
@@ -51,51 +68,59 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hide furigana when toggle is off */
     body.hide-furigana rt {
       visibility: hidden;
     }
 
-    /* Top Header */
+    /* Sticky Glass Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 211, 227, 0.7);
+      padding: 12px 18px;
     }
 
     .topbar-inner {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
     }
 
-    .brand h1 {
+    .hanko {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--indigo);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
       font-weight: 500;
+      letter-spacing: 0.03em;
     }
 
     .topbar-actions {
@@ -108,118 +133,219 @@
     .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface-soft);
+      border: 1px solid var(--border);
       font-size: 0.82rem;
-      color: var(--ink);
+      color: var(--ink-muted);
       font-weight: 500;
     }
 
     .stat-pill strong {
       color: var(--indigo);
+      font-weight: 700;
     }
 
     .stat-pill.wrong strong {
       color: var(--red-pen);
     }
 
-    .toggle-btn {
+    /* Switch-style Furigana Button */
+    .furigana-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       min-height: 40px;
-      padding: 6px 14px;
+      padding: 5px 14px 5px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--indigo);
       background: var(--indigo);
       color: #fff;
-      font-size: 0.85rem;
+      font-family: inherit;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      font-family: inherit;
+      transition: background 0.18s, color 0.18s;
     }
 
-    .toggle-btn.off {
+    .furigana-switch .dot-ind {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #8CE2BA;
+      transition: background 0.18s;
+    }
+
+    .furigana-switch.off {
       background: #fff;
       color: var(--indigo);
     }
 
-    /* Main Container */
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 18px 16px 64px;
+    .furigana-switch.off .dot-ind {
+      background: var(--border-strong);
     }
 
-    /* Exam Rule Banner (Compact) */
-    .exam-rule-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+
+    /* Mastery & Rule Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
       gap: 12px;
-      padding: 10px 16px;
-      margin-bottom: 16px;
-      background: var(--red-soft);
-      border: 1px solid #F3D1C9;
+      margin-bottom: 18px;
+    }
+
+    .rule-pill-card {
+      background: linear-gradient(135deg, #FFF5F3 0%, #FFFFFF 100%);
+      border: 1px solid var(--red-border);
       border-left: 4px solid var(--red-pen);
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      color: #7A2918;
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: #772515;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .exam-rule-bar strong {
+    .rule-pill-card strong {
       color: var(--red-pen);
     }
 
-    /* Mode Navigation */
+    .mastery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mastery-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .mastery-top strong {
+      color: var(--matcha);
+      font-size: 0.94rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo) 0%, var(--matcha) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Primary Mode Navigation */
     .mode-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 18px;
     }
 
     .mode-tab {
-      min-height: 50px;
-      padding: 10px 8px;
+      min-height: 58px;
+      padding: 10px 10px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       line-height: 1.25;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
     }
 
-    .mode-tab span.tab-sub {
+    .mode-tab .tab-sub {
       font-size: 0.72rem;
-      font-weight: 400;
-      opacity: 0.85;
-      margin-top: 2px;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 3px;
     }
 
     .mode-tab.active {
       background: var(--indigo);
       border-color: var(--indigo);
       color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 95, 0.45);
+      transform: translateY(-1px);
     }
 
-    /* Filter Bar */
+    /* Segmented Sub-Mode Control (iPadOS style) */
+    .segmented-wrap {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: #E8EEF6;
+      padding: 4px;
+      border-radius: 12px;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--indigo);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(20, 36, 58, 0.1);
+    }
+
+    /* Filter Panel */
     .filter-panel {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
     .filter-row {
@@ -230,44 +356,69 @@
     }
 
     .filter-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      font-weight: 600;
-      margin-right: 4px;
+      font-weight: 700;
+      min-width: 38px;
     }
 
     .chip {
-      min-height: 40px;
-      padding: 6px 14px;
+      min-height: 38px;
+      padding: 5px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
+      transition: all 0.14s;
     }
 
     .chip.active {
-      background: var(--indigo-light);
+      background: var(--indigo);
       border-color: var(--indigo);
-      color: var(--indigo);
-      font-weight: 700;
+      color: #fff;
+      font-weight: 600;
     }
 
     .chip.wrong-chip.active {
-      background: var(--red-soft);
+      background: var(--red-pen);
       border-color: var(--red-pen);
-      color: var(--red-pen);
+      color: #fff;
     }
 
-    /* Main Study Card */
+    /* Main Stationery Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 22px 24px;
+      padding: 24px 26px 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      animation: cardEnter 0.22s ease-out;
+    }
+
+    .card-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--indigo);
+    }
+
+    .card[data-lesson="第5課"] .card-accent-bar { background: var(--l5); }
+    .card[data-lesson="第6課"] .card-accent-bar { background: var(--l6); }
+    .card[data-lesson="第7課"] .card-accent-bar { background: var(--l7); }
+    .card[data-lesson="第8課"] .card-accent-bar { background: var(--l8); }
+    .card[data-lesson="第9課"] .card-accent-bar { background: var(--l9); }
+
+    @keyframes cardEnter {
+      from { opacity: 0.7; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card-meta {
@@ -276,8 +427,8 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--surface-soft);
     }
 
@@ -291,77 +442,67 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
-      border-radius: 6px;
+      padding: 4px 11px;
+      border-radius: 7px;
       font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
-    .badge-lesson {
-      background: var(--indigo-light);
-      color: var(--indigo);
-    }
-
-    .badge-trap {
-      background: var(--red-soft);
-      color: var(--red-pen);
-    }
-
-    .badge-basic {
-      background: var(--matcha-soft);
-      color: var(--matcha);
-    }
-
-    .badge-topic {
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
+    .badge-lesson { background: var(--indigo-light); color: var(--indigo); }
+    .badge-trap { background: var(--red-soft); color: var(--red-pen); border: 1px solid var(--red-border); }
+    .badge-basic { background: var(--matcha-soft); color: var(--matcha); border: 1px solid var(--matcha-border); }
+    .badge-topic { background: var(--surface-soft); color: var(--ink-muted); font-weight: 500; }
 
     .progress-text {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--ink-muted);
-      font-weight: 600;
+      font-weight: 700;
+      background: var(--surface-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
-    /* Chinese Prompt */
+    /* Chinese Prompt — Editorial Serif */
     .cn-prompt {
-      font-size: 1.32rem;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-size: 1.42rem;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.6;
-      margin: 8px 0 18px;
+      line-height: 1.68;
+      margin: 6px 0 20px;
+      letter-spacing: 0.02em;
     }
 
     /* Hint Box */
     .hint-box {
       background: var(--amber-soft);
-      border: 1px solid #F0D9B0;
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
       border-radius: var(--radius-sm);
-      padding: 12px 15px;
+      padding: 13px 16px;
       font-size: 0.92rem;
-      color: #6B4100;
-      margin-bottom: 16px;
+      color: #633900;
+      margin-bottom: 18px;
       display: none;
     }
 
-    .hint-box.show {
-      display: block;
-    }
+    .hint-box.show { display: block; }
 
-    /* Interactive Tile Builder (iPad Touch Friendly) */
-    .builder-section {
+    /* Workspace Box (Typing or Tile Builder) */
+    .workspace-box {
       margin-bottom: 18px;
-      padding: 14px;
-      background: var(--bg);
+      padding: 16px;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
     }
 
-    .builder-header {
+    .workspace-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 10px;
       font-size: 0.84rem;
       color: var(--ink-muted);
@@ -369,10 +510,10 @@
     }
 
     .builder-answer-zone {
-      min-height: 58px;
-      padding: 10px;
+      min-height: 64px;
+      padding: 12px;
       background: #fff;
-      border: 1.5px dashed #B9C6D8;
+      border: 1.5px dashed #B5C3D6;
       border-radius: var(--radius-sm);
       display: flex;
       flex-wrap: wrap;
@@ -382,45 +523,46 @@
     }
 
     .builder-placeholder {
-      color: #93A2B7;
+      color: #8F9FB5;
       font-size: 0.88rem;
     }
 
     .tile-pool {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
     }
 
     .tile {
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
+      min-height: 46px;
+      padding: 8px 15px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
       font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 500;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s, background 0.15s;
+      box-shadow: 0 2px 0 rgba(20, 36, 58, 0.06);
+      transition: transform 0.08s, background 0.14s, border-color 0.14s;
     }
 
-    .tile:active {
-      transform: scale(0.97);
-    }
+    .tile:active { transform: translateY(1px) scale(0.98); }
 
     .tile.placed {
       background: var(--indigo-light);
       border-color: var(--indigo);
       color: var(--indigo);
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: none;
     }
 
     .tile.used {
-      opacity: 0.32;
+      opacity: 0.26;
       pointer-events: none;
+      box-shadow: none;
     }
 
     .builder-status {
@@ -430,36 +572,32 @@
       display: none;
     }
 
-    .builder-status.ok {
-      display: block;
-      color: var(--matcha);
-    }
+    .builder-status.ok { display: block; color: var(--matcha); }
+    .builder-status.err { display: block; color: var(--red-pen); }
 
-    .builder-status.err {
-      display: block;
-      color: var(--red-pen);
-    }
-
-    /* Optional Japanese typing input */
+    /* Typing Textarea */
     .type-input {
       width: 100%;
-      min-height: 48px;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
+      min-height: 76px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif;
-      font-size: 1rem;
+      font-size: 1.08rem;
+      line-height: 1.6;
       color: var(--ink);
       background: #fff;
-      margin-bottom: 14px;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .type-input:focus {
       outline: none;
       border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
     }
 
-    /* Action Buttons Row */
+    /* Buttons */
     .btn-row {
       display: flex;
       gap: 10px;
@@ -468,34 +606,34 @@
     }
 
     .btn {
-      min-height: 48px;
-      padding: 10px 18px;
+      min-height: 50px;
+      padding: 11px 18px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
       font-family: inherit;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       flex: 1;
       min-width: 120px;
       text-align: center;
+      transition: all 0.14s;
     }
 
     .btn-primary {
       background: var(--indigo);
       border-color: var(--indigo);
       color: #fff;
+      box-shadow: 0 6px 16px -6px rgba(30, 58, 95, 0.45);
     }
 
-    .btn-primary:active {
-      background: var(--indigo-hover);
-    }
+    .btn-primary:active { background: var(--indigo-hover); transform: translateY(1px); }
 
     .btn-ghost {
       background: var(--surface-soft);
-      border-color: transparent;
+      border-color: var(--border);
       color: var(--indigo);
       flex: 0 1 auto;
     }
@@ -508,31 +646,33 @@
       min-width: auto;
     }
 
-    /* Answer Reveal Box */
+    /* Answer Reveal Panel */
     .answer-panel {
       display: none;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 2px solid var(--surface-soft);
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--border);
     }
 
     .answer-panel.show {
       display: block;
+      animation: cardEnter 0.22s ease-out;
     }
 
     .jp-answer-box {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--indigo);
+      background: linear-gradient(180deg, #F7FAFD 0%, #FFFFFF 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--indigo);
       border-radius: var(--radius-sm);
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin-bottom: 14px;
     }
 
     .jp-answer-label {
       font-size: 0.78rem;
       color: var(--ink-muted);
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-weight: 700;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -540,56 +680,101 @@
 
     .jp-ruby-text {
       font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 500;
-      line-height: 2.25;
+      line-height: 2.35;
       color: var(--ink);
     }
 
+    .jp-ruby-text strong {
+      color: var(--red-pen);
+      font-weight: 700;
+      background: var(--red-soft);
+      padding: 1px 4px;
+      border-radius: 5px;
+    }
+
     ruby rt {
-      font-size: 0.54em;
-      color: var(--indigo);
+      font-size: 0.52em;
+      color: var(--indigo-mid);
       font-weight: 500;
+    }
+
+    /* Universal Formula Blueprint Card */
+    .formula-box {
+      background: #F0F5FC;
+      border: 1px solid #C8D9EF;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .formula-head {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .formula-skeleton {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #D9E5F4;
+      margin-bottom: 8px;
+    }
+
+    .formula-swap {
+      font-size: 0.88rem;
+      color: var(--indigo-mid);
+      line-height: 1.6;
+    }
+
+    /* Kanji Checklist */
+    .section-mini-title {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .kanji-checklist {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
     .kanji-pill {
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: 6px;
+      font-size: 0.83rem;
+      padding: 5px 11px;
+      border-radius: 8px;
       background: #fff;
       border: 1px solid var(--border);
       color: var(--ink);
+      font-weight: 500;
     }
 
     .trap-box {
       background: var(--red-soft);
-      border: 1px solid #F2CCC4;
+      border: 1px solid var(--red-border);
       border-radius: var(--radius-sm);
-      padding: 12px 15px;
+      padding: 13px 16px;
       font-size: 0.92rem;
-      color: #7D2615;
-      margin-bottom: 18px;
+      color: #792514;
+      margin-bottom: 20px;
+      line-height: 1.65;
     }
 
-    .trap-box strong {
-      color: var(--red-pen);
-    }
+    .trap-box strong { color: var(--red-pen); }
 
-    /* Self-Grading Buttons */
-    .grade-prompt {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
+    /* Self-Grading Grid */
     .grade-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -597,12 +782,12 @@
     }
 
     .grade-btn {
-      min-height: 54px;
+      min-height: 58px;
       padding: 10px 8px;
       border-radius: var(--radius-sm);
       border: 1.5px solid transparent;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -610,39 +795,30 @@
       align-items: center;
       justify-content: center;
       line-height: 1.25;
+      transition: transform 0.1s;
     }
+
+    .grade-btn:active { transform: scale(0.98); }
 
     .grade-btn small {
       font-size: 0.74rem;
       font-weight: 500;
       margin-top: 2px;
+      opacity: 0.9;
     }
 
-    .grade-perfect {
-      background: var(--matcha-soft);
-      border-color: #B4DEC9;
-      color: var(--matcha);
-    }
+    .grade-perfect { background: var(--matcha-soft); border-color: var(--matcha-border); color: var(--matcha); }
+    .grade-minor { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .grade-wrong { background: var(--red-soft); border-color: var(--red-border); color: var(--red-pen); }
 
-    .grade-minor {
-      background: var(--amber-soft);
-      border-color: #ECD29E;
-      color: var(--amber);
-    }
-
-    .grade-wrong {
-      background: var(--red-soft);
-      border-color: #F0C4BA;
-      color: var(--red-pen);
-    }
-
-    /* Drill Mode Options */
+    /* Drill Mode */
     .drill-q {
-      font-size: 1.18rem;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-size: 1.24rem;
       font-weight: 700;
       white-space: pre-line;
-      margin: 10px 0 18px;
-      line-height: 1.65;
+      margin: 10px 0 20px;
+      line-height: 1.7;
     }
 
     .drill-options {
@@ -652,105 +828,145 @@
     }
 
     .drill-opt {
-      min-height: 54px;
-      padding: 12px 16px;
+      min-height: 56px;
+      padding: 13px 18px;
       text-align: left;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
       font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.12s, border-color 0.12s;
+      transition: all 0.12s;
     }
 
-    .drill-opt.correct {
-      background: var(--matcha-soft);
-      border-color: var(--matcha);
-      color: var(--matcha);
-      font-weight: 700;
-    }
-
-    .drill-opt.wrong {
-      background: var(--red-soft);
-      border-color: var(--red-pen);
-      color: var(--red-pen);
-    }
-
-    .drill-opt:disabled {
-      cursor: default;
-    }
+    .drill-opt.correct { background: var(--matcha-soft); border-color: var(--matcha); color: var(--matcha); font-weight: 700; }
+    .drill-opt.wrong { background: var(--red-soft); border-color: var(--red-pen); color: var(--red-pen); }
+    .drill-opt:disabled { cursor: default; }
 
     .drill-exp {
-      margin-top: 16px;
-      padding: 14px 16px;
+      margin-top: 18px;
+      padding: 16px 18px;
       border-radius: var(--radius-sm);
       background: var(--surface-soft);
+      border: 1px solid var(--border);
       font-size: 0.94rem;
       display: none;
     }
 
-    .drill-exp.show {
-      display: block;
-    }
+    .drill-exp.show { display: block; animation: cardEnter 0.2s ease-out; }
 
-    /* Cheat Sheet */
-    .cheat-grid {
+    /* Core Pattern Workshop (Interactive) */
+    .workshop-stack {
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
       gap: 14px;
     }
 
-    .cheat-card {
+    .diagram-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .cheat-card h2 {
-      margin: 0 0 12px;
+    .diagram-card h3 {
+      margin: 0 0 10px;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
       font-size: 1.08rem;
       color: var(--indigo);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .cheat-item {
-      padding: 10px 0;
-      border-top: 1px solid var(--surface-soft);
+    .workshop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
     }
 
-    .cheat-item:first-of-type {
-      border-top: none;
-      padding-top: 0;
+    .workshop-card h3 {
+      margin: 6px 0 8px;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+      font-size: 1.16rem;
+      color: var(--indigo);
+      line-height: 1.4;
     }
 
-    .cheat-item-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .cheat-item-desc {
-      font-size: 0.92rem;
+    .workshop-rule {
+      font-size: 0.9rem;
       color: var(--ink-muted);
-      white-space: pre-line;
+      margin: 0 0 14px;
       line-height: 1.65;
+    }
+
+    .slot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slot-tab {
+      min-height: 40px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .slot-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+
+    .slot-preview {
+      background: linear-gradient(180deg, #F8FAFD 0%, #FFFFFF 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--indigo);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+    }
+
+    .slot-cn {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .slot-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--indigo-mid);
+      font-weight: 500;
     }
 
     /* Mock Exam Summary */
     .score-hero {
       text-align: center;
-      padding: 20px 10px;
+      padding: 22px 10px;
     }
 
     .score-big {
-      font-size: 3rem;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 3.2rem;
       font-weight: 700;
       color: var(--indigo);
       line-height: 1.1;
@@ -759,28 +975,29 @@
     .score-sub {
       color: var(--ink-muted);
       font-size: 0.95rem;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 40px 20px;
       color: var(--ink-muted);
     }
 
     .empty-state h3 {
       margin: 0 0 8px;
       color: var(--indigo);
+      font-family: 'Shippori Mincho', serif;
     }
 
-    /* Boyfriend Care Modal */
+    /* Boyfriend Care Stationery Modal */
     .care-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(28, 40, 56, 0.42);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(24, 36, 51, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -800,69 +1017,87 @@
     .care-modal {
       width: 100%;
       max-width: 440px;
-      background: var(--care-bg);
+      background: linear-gradient(180deg, #FFF9FA 0%, #FFF2F5 100%);
       border: 1.5px solid var(--care-border);
-      border-radius: 20px;
-      padding: 26px 24px 22px;
+      border-radius: 22px;
+      padding: 28px 26px 24px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(28, 40, 56, 0.16);
-      animation: popUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+      position: relative;
+      box-shadow: 0 24px 50px rgba(24, 36, 51, 0.22);
+      animation: popUp 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.05);
+    }
+
+    .care-modal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(192, 80, 107, 0.28);
+      border-radius: 16px;
+      pointer-events: none;
     }
 
     @keyframes popUp {
-      from { transform: translateY(14px) scale(0.97); opacity: 0; }
+      from { transform: translateY(16px) scale(0.96); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
     }
 
-    .care-tag {
-      display: inline-block;
-      padding: 4px 12px;
+    .care-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: #FFE5EB;
+      background: #FFE4EC;
       color: var(--care-accent);
       font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .care-title {
-      margin: 0 0 10px;
-      font-size: 1.24rem;
-      color: #5A2230;
+      margin: 0 0 12px;
+      font-family: 'Shippori Mincho', 'Noto Serif TC', serif;
+      font-size: 1.32rem;
+      color: var(--care-ink);
       font-weight: 700;
       line-height: 1.45;
     }
 
     .care-body {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       font-size: 0.96rem;
-      color: #6E3D48;
-      line-height: 1.7;
+      color: #6B3946;
+      line-height: 1.75;
     }
 
     .care-sign {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--care-accent);
-      font-weight: 600;
-      margin-bottom: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
     }
 
     .care-close-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--care-accent);
       color: #fff;
       font-family: inherit;
       font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(192, 80, 107, 0.5);
     }
 
     /* Footer */
     .footer-bar {
-      margin-top: 28px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -880,21 +1115,28 @@
       font-size: 0.82rem;
       cursor: pointer;
       text-decoration: underline;
-      padding: 6px 4px;
+      padding: 6px 6px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
+      .status-strip,
+      .diagram-grid {
+        grid-template-columns: 1fr;
+      }
       .mode-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
       .grade-grid {
         grid-template-columns: 1fr;
       }
+      .card {
+        padding: 20px 18px 22px;
+      }
       .cn-prompt {
-        font-size: 1.18rem;
+        font-size: 1.24rem;
       }
       .jp-ruby-text {
-        font-size: 1.22rem;
+        font-size: 1.24rem;
       }
     }
   </style>
@@ -903,46 +1145,67 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>安余的日文中翻日特訓帳</h1>
-        <span class="brand-sub">第5課～第9課</span>
+        <!-- Japanese Hanko Seal SVG -->
+        <svg class="hanko" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="9" fill="#FDF2F0" stroke="#C4422B" stroke-width="2.2" />
+          <text x="22" y="20" text-anchor="middle" fill="#C4422B" font-family="'Shippori Mincho', serif" font-size="13" font-weight="700">合</text>
+          <text x="22" y="35" text-anchor="middle" fill="#C4422B" font-family="'Shippori Mincho', serif" font-size="13" font-weight="700">格</text>
+        </svg>
+        <div class="brand-text">
+          <h1>安余的日文中翻日特訓帳</h1>
+          <div class="brand-sub">東吳日文 第5課～第9課・核心變通版</div>
+        </div>
       </div>
       <div class="topbar-actions">
         <span class="stat-pill">已練 <strong id="statDone">0</strong> 題</span>
         <span class="stat-pill wrong">錯題本 <strong id="statWrong">0</strong></span>
-        <button id="furiganaToggle" class="toggle-btn" type="button">假名：顯示</button>
+        <button id="furiganaToggle" class="furigana-switch" type="button">
+          <span class="dot-ind"></span>
+          <span id="furiganaText">假名：顯示</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="exam-rule-bar">
-      <span><strong>考場鐵則提醒：</strong>請使用漢字並加註假名，違者不計分；每錯一處扣 2.5 分。</span>
+    <div class="status-strip">
+      <div class="rule-pill-card">
+        <span><strong>考卷鐵則：</strong>請使用漢字並加註假名，違者不計分；每錯一處扣 2.5 分。</span>
+      </div>
+      <div class="mastery-card">
+        <div class="mastery-top">
+          <span>全範圍核心掌握度</span>
+          <strong id="masteryPct">0% (0/72)</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="masteryBar"></div>
+        </div>
+      </div>
     </div>
 
     <nav class="mode-tabs" aria-label="學習模式">
       <button class="mode-tab active" data-mode="translate" type="button">
         中翻日實戰
-        <span class="tab-sub">42題・打字／拼組切換</span>
+        <span class="tab-sub">40題・盲寫／拼組</span>
+      </button>
+      <button class="mode-tab" data-mode="workshop" type="button">
+        核心句型變通館
+        <span class="tab-sub">換詞演練・一看就會</span>
       </button>
       <button class="mode-tab" data-mode="drill" type="button">
         助詞變化快刷
-        <span class="tab-sub">32題・抓出2.5分陷阱</span>
+        <span class="tab-sub">32題・抓2.5分陷阱</span>
       </button>
       <button class="mode-tab" data-mode="mock" type="button">
         模擬考 15 題
         <span class="tab-sub">仿考卷配分 5%×15</span>
       </button>
-      <button class="mode-tab" data-mode="cheat" type="button">
-        考前文法總表
-        <span class="tab-sub">L5～L9 隨查小抄</span>
-      </button>
     </nav>
 
-    <!-- Dynamic Main Area -->
     <section id="appRoot"></section>
 
     <div class="footer-bar">
-      <span>進度與錯題本自動儲存在這台 iPad / 瀏覽器中</span>
+      <span>進度與錯題本會自動儲存在這台 iPad / 瀏覽器中</span>
       <div>
         <button class="footer-link" id="openCareManual" type="button">偷偷抽一張管制的加油紙條</button>
         <button class="footer-link" id="resetProgressBtn" type="button">重置學習紀錄</button>
@@ -950,10 +1213,10 @@
     </div>
   </main>
 
-  <!-- Boyfriend Care Popup -->
+  <!-- Boyfriend (管制) Stationery Care Modal -->
   <div class="care-overlay" id="careOverlay" role="dialog" aria-modal="true" aria-labelledby="careTitle">
     <div class="care-modal">
-      <div class="care-tag" id="careTag">休息一下喔</div>
+      <div class="care-stamp" id="careTag">管制的休息命令</div>
       <h2 class="care-title" id="careTitle">你很努力了，但也要休息一下喔</h2>
       <p class="care-body" id="careBody"></p>
       <div class="care-sign" id="careSign"></div>
@@ -965,13 +1228,13 @@
   <script>
     (function () {
       const DATA = window.EXAM_DATA;
-      const STORAGE_KEY = "anyu_jp_exam_v1";
+      const STORAGE_KEY = "anyu_jp_exam_v2";
+      const TOTAL_BANK = DATA.translations.length + DATA.drills.length;
 
-      // Load saved progress
       let state = {
         mode: "translate",
         showFurigana: true,
-        // Filters for translate mode
+        // Translate filters
         tInputMode: "type", // "type" (打字/紙筆盲寫) | "tiles" (語塊拼組)
         tLesson: "全部",
         tLevel: "全部",
@@ -979,12 +1242,14 @@
         tShuffle: false,
         tIndex: 0,
         tQueue: [],
-        // Filters for drill mode
+        // Drill filters
         dLesson: "全部",
         dOnlyWrong: false,
         dIndex: 0,
         dQueue: [],
-        // Mock exam state
+        // Workshop active slot per card
+        wSlots: {},
+        // Mock exam
         mockActive: false,
         mockList: [],
         mockIndex: 0,
@@ -993,16 +1258,16 @@
         doneCount: 0,
         wrongIds: [],
         masteredIds: [],
-        // Care message tracking
+        // Boyfriend care scheduler
         sessionAnswered: 0,
-        nextCareAt: 4 + Math.floor(Math.random() * 3), // 4~6 題隨機觸發
+        nextCareAt: 4 + Math.floor(Math.random() * 3),
         consecutiveWrong: 0,
         lastCareIdx: -1
       };
 
       function loadProgress() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("anyu_jp_exam_v1");
           if (raw) {
             const parsed = JSON.parse(raw);
             state.doneCount = parsed.doneCount || 0;
@@ -1026,6 +1291,10 @@
       function updateHeaderStats() {
         document.getElementById("statDone").textContent = state.doneCount;
         document.getElementById("statWrong").textContent = state.wrongIds.length;
+        const mCount = state.masteredIds.length;
+        const pct = Math.min(100, Math.round((mCount / TOTAL_BANK) * 100));
+        document.getElementById("masteryPct").textContent = `${pct}% (${mCount}/${TOTAL_BANK})`;
+        document.getElementById("masteryBar").style.width = `${pct}%`;
       }
 
       function shuffleArray(arr) {
@@ -1049,7 +1318,7 @@
         saveProgress();
       }
 
-      // Boyfriend Care Popup Scheduler
+      // Boyfriend Care Popup
       function showCarePopup(customMsg) {
         let msg = customMsg;
         if (!msg) {
@@ -1071,13 +1340,9 @@
         state.sessionAnswered += 1;
         saveProgress();
 
-        if (isWrong) {
-          state.consecutiveWrong += 1;
-        } else {
-          state.consecutiveWrong = 0;
-        }
+        if (isWrong) state.consecutiveWrong += 1;
+        else state.consecutiveWrong = 0;
 
-        // Trigger gentle comfort if 2 wrong in a row
         if (state.consecutiveWrong >= 2) {
           state.consecutiveWrong = 0;
           const pool = DATA.encourageOnWrong;
@@ -1087,14 +1352,12 @@
           return;
         }
 
-        // Trigger random care message every 4-6 questions
         if (state.sessionAnswered >= state.nextCareAt) {
           state.nextCareAt = state.sessionAnswered + 4 + Math.floor(Math.random() * 3);
           setTimeout(() => showCarePopup(), 260);
         }
       }
 
-      // Build queues
       function rebuildTranslateQueue() {
         let list = DATA.translations.filter(item => {
           if (state.tLesson !== "全部" && item.lesson !== state.tLesson) return false;
@@ -1118,7 +1381,7 @@
       }
 
       // =====================================================
-      // RENDER: Translate Mode
+      // MODE 1: 中翻日實戰（打字盲寫 / 語塊拼組 獨立雙模式）
       // =====================================================
       function renderTranslateMode() {
         const root = document.getElementById("appRoot");
@@ -1127,10 +1390,9 @@
 
         const filterHtml = `
           <div class="filter-panel">
-            <div class="filter-row">
-              <span class="filter-label">模式</span>
-              <button class="chip ${state.tInputMode === "type" ? "active" : ""}" data-tmode="type" type="button">打字／紙筆實戰（無提示）</button>
-              <button class="chip ${state.tInputMode === "tiles" ? "active" : ""}" data-tmode="tiles" type="button">語塊拼組模式（暖身）</button>
+            <div class="segmented-wrap" role="tablist" aria-label="作答方式">
+              <button class="seg-btn ${state.tInputMode === "type" ? "active" : ""}" data-tmode="type" type="button">打字／紙筆盲寫（無語塊提示）</button>
+              <button class="seg-btn ${state.tInputMode === "tiles" ? "active" : ""}" data-tmode="tiles" type="button">語塊拼組暖身（點選組句）</button>
             </div>
             <div class="filter-row">
               <span class="filter-label">課別</span>
@@ -1140,7 +1402,7 @@
               <span class="filter-label">篩選</span>
               ${levels.map(lv => `<button class="chip ${state.tLevel === lv ? "active" : ""}" data-tlevel="${lv}" type="button">${lv}</button>`).join("")}
               <button class="chip wrong-chip ${state.tOnlyWrong ? "active" : ""}" id="tWrongToggle" type="button">只刷錯題 (${DATA.translations.filter(x => state.wrongIds.includes(x.id)).length})</button>
-              <button class="chip ${state.tShuffle ? "active" : ""}" id="tShuffleToggle" type="button">隨機抽題</button>
+              <button class="chip ${state.tShuffle ? "active" : ""}" id="tShuffleToggle" type="button">隨機順序</button>
             </div>
           </div>
         `;
@@ -1166,14 +1428,15 @@
         const shuffledTiles = shuffleArray(item.tiles.map((text, idx) => ({ text, idx })));
 
         root.innerHTML = filterHtml + `
-          <article class="card">
+          <article class="card" data-lesson="${item.lesson}">
+            <div class="card-accent-bar"></div>
             <div class="card-meta">
               <div class="badges">
                 <span class="badge badge-lesson">${item.lesson}</span>
                 <span class="badge ${item.level === "教授陷阱" ? "badge-trap" : "badge-basic"}">${item.level}</span>
                 <span class="badge badge-topic">${item.topic}</span>
               </div>
-              <span class="progress-text">第 ${state.tIndex + 1} / ${state.tQueue.length} 題</span>
+              <span class="progress-text">${state.tIndex + 1} / ${state.tQueue.length}</span>
             </div>
 
             <div class="cn-prompt">${item.cn}</div>
@@ -1183,9 +1446,9 @@
             </div>
 
             ${state.tInputMode === "tiles" ? `
-              <div class="builder-section">
-                <div class="builder-header">
-                  <span>語塊拼組模式：依序點選下方日文詞塊組出完整句子</span>
+              <div class="workspace-box">
+                <div class="workspace-header">
+                  <span>語塊拼組模式：依序點選詞塊組出完整日文</span>
                   <button class="btn btn-sm" id="clearTilesBtn" type="button">清空重拼</button>
                 </div>
                 <div class="builder-answer-zone" id="answerZone">
@@ -1197,30 +1460,36 @@
                 <div class="builder-status" id="builderStatus"></div>
               </div>
             ` : `
-              <div class="builder-section">
-                <div class="builder-header">
-                  <span>打字／紙筆實戰模式：不提供語塊提示，直接翻譯最貼近考場！</span>
+              <div class="workspace-box">
+                <div class="workspace-header">
+                  <span>盲寫實戰模式：不顯示日文語塊，直接用 iPad 鍵盤輸入或紙筆手寫</span>
                 </div>
-                <textarea class="type-input" id="jpTypeInput" rows="2" placeholder="用 iPad 日文鍵盤輸入，或直接寫在紙上／GoodNotes 再點下方對答案…" autocomplete="off" style="resize:vertical;margin-bottom:0;"></textarea>
+                <textarea class="type-input" id="jpTypeInput" rows="2" placeholder="在這裡輸入你的日文翻譯，或直接寫在紙上／GoodNotes 再點下方對答案…" autocomplete="off"></textarea>
               </div>
             `}
 
             <div class="btn-row">
               <button class="btn btn-ghost" id="showHintBtn" type="button">文法提示</button>
               ${state.tInputMode === "tiles" ? `<button class="btn btn-ghost" id="checkTilesBtn" type="button">檢查拼組</button>` : ""}
-              <button class="btn btn-primary" id="revealAnsBtn" type="button">看標準答案與解析</button>
+              <button class="btn btn-primary" id="revealAnsBtn" type="button">看標準答案與萬用公式</button>
             </div>
 
             <div class="answer-panel" id="answerPanel">
               <div class="jp-answer-box">
                 <div class="jp-answer-label">
-                  <span>標準日文解答（上方開關可切換隱藏假名自測）</span>
+                  <span>標準日文解答（點右上角可隱藏假名自測讀音）</span>
                   <span>${item.id}</span>
                 </div>
                 <div class="jp-ruby-text">${item.jpRuby}</div>
               </div>
 
-              <div class="grade-prompt">必檢漢字＋假名清單（沒寫假名整題不計分）：</div>
+              <div class="formula-box">
+                <div class="formula-head">萬用替換公式（老師怎麼換單字都能套用）</div>
+                <div class="formula-skeleton">${item.formula}</div>
+                <div class="formula-swap"><strong>舉一反三：</strong>${item.swap}</div>
+              </div>
+
+              <div class="section-mini-title">必檢漢字＋假名讀音清單（沒標假名整題不計分）：</div>
               <div class="kanji-checklist">
                 ${item.kanjiCheck.map(k => `<span class="kanji-pill">${k}</span>`).join("")}
               </div>
@@ -1229,19 +1498,19 @@
                 <strong>教授扣分雷區（-2.5 分注意）：</strong>${item.trap}
               </div>
 
-              <div class="grade-prompt">自評這題表現，自動更新錯題本並前往下一題：</div>
+              <div class="section-mini-title">自評這題表現，自動更新錯題本並進入下一題：</div>
               <div class="grade-grid">
                 <button class="grade-btn grade-perfect" data-grade="perfect" type="button">
                   完全會 (+5分)
-                  <small>移出錯題本</small>
+                  <small>標記掌握・移出錯題</small>
                 </button>
                 <button class="grade-btn grade-minor" data-grade="minor" type="button">
                   有小錯 (-2.5分)
-                  <small>收入錯題本</small>
+                  <small>收入錯題本加強</small>
                 </button>
                 <button class="grade-btn grade-wrong" data-grade="wrong" type="button">
                   還不熟 (-5分)
-                  <small>收入錯題本</small>
+                  <small>收入錯題本加強</small>
                 </button>
               </div>
             </div>
@@ -1258,8 +1527,9 @@
         };
 
         document.getElementById("revealAnsBtn").onclick = () => {
-          document.getElementById("answerPanel").classList.add("show");
-          document.getElementById("answerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          const panel = document.getElementById("answerPanel");
+          panel.classList.add("show");
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
         };
 
         document.querySelectorAll("[data-grade]").forEach(btn => {
@@ -1274,7 +1544,6 @@
             if (state.tIndex < state.tQueue.length - 1) {
               state.tIndex += 1;
             } else {
-              // Finished queue, rebuild (especially if filtering wrongIds)
               rebuildTranslateQueue();
             }
             render();
@@ -1319,7 +1588,7 @@
       }
 
       function bindTileBuilder(item, shuffledTiles) {
-        let placed = []; // array of { poolIdx, text }
+        let placed = [];
         const answerZone = document.getElementById("answerZone");
         const tilePool = document.getElementById("tilePool");
         const statusEl = document.getElementById("builderStatus");
@@ -1366,20 +1635,125 @@
           const assembled = placed.map(p => p.text).join("");
           const target = item.tiles.join("");
           if (!assembled) {
-            statusEl.textContent = "先點選幾個詞塊拼看看，或直接按「看標準答案與解析」喔！";
+            statusEl.textContent = "先點選幾個詞塊拼看看，或直接看標準答案喔！";
             statusEl.className = "builder-status err";
           } else if (assembled === target) {
-            statusEl.textContent = "拼組完全正確！記得打開標準答案順便默念一遍漢字的假名讀音喔。";
+            statusEl.textContent = "拼組完全正確！打開標準答案順便檢查看看漢字與萬用公式吧。";
             statusEl.className = "builder-status ok";
           } else {
-            statusEl.textContent = "順序或助詞有一點小差別，可以再調整看看，或點「看標準答案」對照！";
+            statusEl.textContent = "順序或助詞有一點小差別，再調整看看，或點下方看標準答案對照！";
             statusEl.className = "builder-status err";
           }
         };
       }
 
       // =====================================================
-      // RENDER: Drill Mode (助詞・音便・授受・正誤快刷)
+      // MODE 2: 核心句型變通館（視覺圖解 ＋ 互動換詞工坊）
+      // =====================================================
+      function renderWorkshopMode() {
+        const root = document.getElementById("appRoot");
+
+        const svgGivingReceiving = `
+          <svg viewBox="0 0 360 165" style="width:100%;height:auto;display:block;" aria-label="授受動詞內外圈圖解">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+              </marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4422B"/>
+              </marker>
+              <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#246F50"/>
+              </marker>
+            </defs>
+            <!-- Inner Circle -->
+            <rect x="10" y="24" width="118" height="118" rx="16" fill="#EAF0F8" stroke="#1E3A5F" stroke-width="1.8"/>
+            <text x="69" y="54" text-anchor="middle" fill="#1E3A5F" font-size="13" font-weight="700">內圈（我方）</text>
+            <text x="69" y="80" text-anchor="middle" fill="#182433" font-size="12">私（我）</text>
+            <text x="69" y="102" text-anchor="middle" fill="#586A80" font-size="11.5">母・父・兄・姉</text>
+            <text x="69" y="120" text-anchor="middle" fill="#586A80" font-size="11.5">弟・妹（我家人）</text>
+
+            <!-- Outer Circle -->
+            <rect x="232" y="24" width="118" height="118" rx="16" fill="#F8F9FB" stroke="#8F9FB5" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="291" y="54" text-anchor="middle" fill="#586A80" font-size="13" font-weight="700">外圈（別人）</text>
+            <text x="291" y="80" text-anchor="middle" fill="#182433" font-size="12">友達・先生</text>
+            <text x="291" y="102" text-anchor="middle" fill="#586A80" font-size="11.5">アンナさん・李さん</text>
+            <text x="291" y="120" text-anchor="middle" fill="#586A80" font-size="11.5">隣のおばさん</text>
+
+            <!-- Arrow 1: あげる (Inner -> Outer) -->
+            <path d="M 132 50 L 224 50" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+            <text x="178" y="42" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">あげる（給外人）</text>
+
+            <!-- Arrow 2: くれる (Outer -> Inner) -->
+            <path d="M 226 88 L 134 88" stroke="#C4422B" stroke-width="2.2" marker-end="url(#arrRed)"/>
+            <text x="180" y="80" text-anchor="middle" fill="#C4422B" font-size="12" font-weight="700">くれる（給我方！）</text>
+
+            <!-- Arrow 3: もらう (Receive from Outer) -->
+            <path d="M 226 126 L 134 126" stroke="#246F50" stroke-width="2.2" stroke-dasharray="4 2" marker-end="url(#arrGreen)"/>
+            <text x="180" y="118" text-anchor="middle" fill="#246F50" font-size="11.5" font-weight="700">もらう（我から收到）</text>
+          </svg>
+        `;
+
+        const examChecklist = `
+          <div style="font-size:0.88rem;line-height:1.75;color:var(--ink);">
+            <div style="margin-bottom:8px;"><strong style="color:var(--red-pen);">1. 漢字必標假名：</strong>沒寫假名整題不計分；每錯一處扣 2.5 分。</div>
+            <div style="margin-bottom:8px;"><strong style="color:var(--indigo);">2. 易錯讀音避雷：</strong><br/>図書館（としょかん）、東呉大学（とうごだいがく）、３本（さんぼん）、来ない（こない）、７時（しちじ）、９時（くじ）、４時（よじ）。</div>
+            <div><strong style="color:var(--matcha);">3. 字形與句尾：</strong>「シ」點由上往下、「ツ」點由左往右；字和濁音點要分開；敬體句尾別漏「です／ます」。</div>
+          </div>
+        `;
+
+        root.innerHTML = `
+          <div class="workshop-stack">
+            <div class="diagram-grid">
+              <section class="diagram-card">
+                <h3>授受動詞・內外圈秒判圖</h3>
+                ${svgGivingReceiving}
+              </section>
+              <section class="diagram-card">
+                <h3>上次考卷總結・考場防扣分鐵則</h3>
+                ${examChecklist}
+              </section>
+            </div>
+
+            ${DATA.coreWorkshop.map(w => {
+              const activeIdx = state.wSlots[w.id] || 0;
+              const cur = w.slots[activeIdx];
+              return `
+                <section class="workshop-card">
+                  <div class="badges">
+                    <span class="badge badge-lesson">${w.lesson}</span>
+                    <span class="badge badge-topic">互動換詞變通</span>
+                  </div>
+                  <h3>${w.title}</h3>
+                  <p class="workshop-rule">${w.rule}</p>
+                  <div class="slot-tabs">
+                    ${w.slots.map((s, idx) => `
+                      <button class="slot-tab ${idx === activeIdx ? "active" : ""}" data-wid="${w.id}" data-sidx="${idx}" type="button">${s.label}</button>
+                    `).join("")}
+                  </div>
+                  <div class="slot-preview">
+                    <div class="slot-cn">${cur.cn}</div>
+                    <div class="jp-ruby-text" style="font-size:1.22rem;line-height:2.2;">${cur.jpRuby}</div>
+                    <div class="slot-note">核心原理：${cur.note}</div>
+                  </div>
+                </section>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        document.querySelectorAll("[data-wid]").forEach(btn => {
+          btn.onclick = () => {
+            const wid = btn.getAttribute("data-wid");
+            const sidx = Number(btn.getAttribute("data-sidx"));
+            state.wSlots[wid] = sidx;
+            renderWorkshopMode();
+          };
+        });
+      }
+
+      // =====================================================
+      // MODE 3: 助詞・變化快刷（32題）
       // =====================================================
       function renderDrillMode() {
         const root = document.getElementById("appRoot");
@@ -1413,13 +1787,14 @@
         const item = state.dQueue[state.dIndex];
 
         root.innerHTML = filterHtml + `
-          <article class="card">
+          <article class="card" data-lesson="${item.lesson}">
+            <div class="card-accent-bar"></div>
             <div class="card-meta">
               <div class="badges">
                 <span class="badge badge-lesson">${item.lesson}</span>
                 <span class="badge badge-trap">${item.category}</span>
               </div>
-              <span class="progress-text">第 ${state.dIndex + 1} / ${state.dQueue.length} 題</span>
+              <span class="progress-text">${state.dIndex + 1} / ${state.dQueue.length}</span>
             </div>
 
             <div class="drill-q">${item.q}</div>
@@ -1462,11 +1837,8 @@
         });
 
         document.getElementById("drillNextBtn").onclick = () => {
-          if (state.dIndex < state.dQueue.length - 1) {
-            state.dIndex += 1;
-          } else {
-            rebuildDrillQueue();
-          }
+          if (state.dIndex < state.dQueue.length - 1) state.dIndex += 1;
+          else rebuildDrillQueue();
           render();
         };
       }
@@ -1488,7 +1860,7 @@
       }
 
       // =====================================================
-      // RENDER: Mock Exam Mode (仿考卷 15 題 × 5 分 = 75 分)
+      // MODE 4: 模擬考（15題 × 5% = 75分）
       // =====================================================
       function startMockExam() {
         const lessons = ["第5課", "第6課", "第7課", "第8課", "第9課"];
@@ -1510,15 +1882,16 @@
         if (!state.mockActive) {
           root.innerHTML = `
             <article class="card">
-              <div class="badges" style="margin-bottom:10px;">
+              <div class="card-accent-bar"></div>
+              <div class="badges" style="margin-bottom:12px;">
                 <span class="badge badge-lesson">仿東吳日文考卷</span>
                 <span class="badge badge-trap">5% × 15 題 = 75 分</span>
               </div>
-              <h2 style="margin:6px 0 10px;color:var(--indigo);font-size:1.25rem;">中翻日實戰模擬考</h2>
-              <p style="color:var(--ink-muted);margin-top:0;">
-                系統會從第 5 課到第 9 課<strong>各抽 3 題（共 15 題）</strong>，完全比照上次考卷的配分方式：每題 5 分、有小錯扣 2.5 分、不會扣 5 分。建議拿一張紙或開 iPad 筆記軟體手寫漢字加假名，寫完再點看答案計分！
+              <h2 style="margin:6px 0 12px;color:var(--indigo);font-family:'Shippori Mincho',serif;font-size:1.35rem;">中翻日實戰模擬考</h2>
+              <p style="color:var(--ink-muted);margin-top:0;line-height:1.75;">
+                系統會從第 5 課到第 9 課<strong>各隨機抽 3 題（共 15 題）</strong>，完全比照老師考卷配分：每題 5 分、錯 1 處扣 2.5 分、錯 2 處以上扣 5 分。建議拿白紙或開 iPad 分割視窗手寫「漢字＋假名」，寫完再點看解答計分！
               </p>
-              <div class="btn-row" style="margin-top:18px;">
+              <div class="btn-row" style="margin-top:20px;">
                 <button class="btn btn-primary" id="startMockBtn" type="button">開始 15 題模擬考</button>
               </div>
             </article>
@@ -1527,7 +1900,6 @@
           return;
         }
 
-        // Finished all 15 questions
         if (state.mockIndex >= state.mockList.length) {
           const total = state.mockScores.reduce((a, b) => a + b.score, 0);
           const pct = Math.round((total / 75) * 100);
@@ -1535,27 +1907,28 @@
 
           root.innerHTML = `
             <article class="card">
+              <div class="card-accent-bar"></div>
               <div class="score-hero">
                 <div class="badges" style="justify-content:center;margin-bottom:10px;">
                   <span class="badge badge-basic">模擬考完成！</span>
                 </div>
                 <div class="score-big">${total} / 75 分</div>
-                <div class="score-sub">換算百分制：約 ${pct} 分（滿分 75 分制，未計分題已自動收入錯題本）</div>
+                <div class="score-sub">換算百分制：約 ${pct} 分（扣分題目已自動收入錯題本）</div>
               </div>
 
               ${wrongItems.length > 0 ? `
                 <div style="margin-top:16px;">
-                  <div class="grade-prompt">本次扣分題目清單（已自動加入錯題本）：</div>
+                  <div class="section-mini-title">本次扣分題目清單：</div>
                   ${wrongItems.map(w => `
-                    <div class="cheat-item">
-                      <div class="cheat-item-title">[${w.item.lesson}] ${w.item.cn} <span style="color:var(--red-pen);">(${w.score}分)</span></div>
-                      <div class="jp-ruby-text" style="font-size:1.05rem;line-height:2;">${w.item.jpRuby}</div>
+                    <div style="padding:12px 0;border-top:1px solid var(--surface-soft);">
+                      <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">[${w.item.lesson}] ${w.item.cn} <span style="color:var(--red-pen);">(${w.score}分)</span></div>
+                      <div class="jp-ruby-text" style="font-size:1.08rem;line-height:2.1;">${w.item.jpRuby}</div>
                     </div>
                   `).join("")}
                 </div>
-              ` : `<p style="text-align:center;color:var(--matcha);font-weight:700;">15 題全對！教授看到一定會寫超大個讚！</p>`}
+              ` : `<p style="text-align:center;color:var(--matcha);font-weight:700;">15 題全對！教授看到一定會畫超大個讚！</p>`}
 
-              <div class="btn-row" style="margin-top:20px;">
+              <div class="btn-row" style="margin-top:22px;">
                 <button class="btn btn-primary" id="retryMockBtn" type="button">再考一份全新 15 題</button>
                 <button class="btn" id="goWrongBtn" type="button">去錯題本複習</button>
               </div>
@@ -1575,22 +1948,24 @@
           return;
         }
 
-        // Ongoing mock exam question
         const item = state.mockList[state.mockIndex];
         root.innerHTML = `
-          <article class="card">
+          <article class="card" data-lesson="${item.lesson}">
+            <div class="card-accent-bar"></div>
             <div class="card-meta">
               <div class="badges">
                 <span class="badge badge-lesson">模擬考 ${item.lesson}</span>
                 <span class="badge badge-topic">${item.topic}</span>
               </div>
-              <span class="progress-text">第 ${state.mockIndex + 1} / 15 題</span>
+              <span class="progress-text">${state.mockIndex + 1} / 15</span>
             </div>
 
             <div class="cn-prompt">${state.mockIndex + 1}. ${item.cn}</div>
-            <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:-8px;">請在紙上或下方輸入框寫出「漢字＋假名」，完成後再對答案計分。</p>
 
-            <input type="text" class="type-input" placeholder="選填：在此輸入你的日文翻譯…" autocomplete="off" />
+            <div class="workspace-box">
+              <div class="workspace-header"><span>請盲寫出完整日文（記得檢視每個漢字的假名讀音）</span></div>
+              <textarea class="type-input" rows="2" placeholder="選填：在此輸入你的日文翻譯，或寫在紙上…" autocomplete="off"></textarea>
+            </div>
 
             <div class="btn-row">
               <button class="btn btn-primary" id="mockRevealBtn" type="button">寫好了，看標準答案計分</button>
@@ -1601,8 +1976,12 @@
                 <div class="jp-answer-label"><span>標準解答</span><span>5%</span></div>
                 <div class="jp-ruby-text">${item.jpRuby}</div>
               </div>
+              <div class="formula-box">
+                <div class="formula-head">萬用公式複習</div>
+                <div class="formula-skeleton">${item.formula}</div>
+              </div>
               <div class="trap-box"><strong>扣分檢查：</strong>${item.trap}</div>
-              <div class="grade-prompt">依照教授標準給分：</div>
+              <div class="section-mini-title">依照教授標準給分：</div>
               <div class="grade-grid">
                 <button class="grade-btn grade-perfect" data-mscore="5" type="button">全對 (+5分)<small>漢字假名助詞全對</small></button>
                 <button class="grade-btn grade-minor" data-mscore="2.5" type="button">錯1處 (+2.5分)<small>扣2.5分・進錯題本</small></button>
@@ -1625,7 +2004,6 @@
 
             state.mockIndex += 1;
             if (state.mockIndex === state.mockList.length) {
-              // Special completion care message!
               state.doneCount += 1;
               saveProgress();
               render();
@@ -1646,28 +2024,6 @@
         });
       }
 
-      // =====================================================
-      // RENDER: Cheat Sheet Mode (考前文法總表)
-      // =====================================================
-      function renderCheatMode() {
-        const root = document.getElementById("appRoot");
-        root.innerHTML = `
-          <div class="cheat-grid">
-            ${DATA.cheatSheet.map(sec => `
-              <section class="cheat-card">
-                <h2><span class="badge ${sec.badge === "必看" ? "badge-trap" : "badge-lesson"}">${sec.badge}</span> ${sec.lesson}</h2>
-                ${sec.items.map(it => `
-                  <div class="cheat-item">
-                    <div class="cheat-item-title">${it.title}</div>
-                    <div class="cheat-item-desc">${it.desc}</div>
-                  </div>
-                `).join("")}
-              </section>
-            `).join("")}
-          </div>
-        `;
-      }
-
       function updateActiveTab() {
         document.querySelectorAll(".mode-tab").forEach(t => {
           t.classList.toggle("active", t.getAttribute("data-mode") === state.mode);
@@ -1676,12 +2032,12 @@
 
       function render() {
         if (state.mode === "translate") renderTranslateMode();
+        else if (state.mode === "workshop") renderWorkshopMode();
         else if (state.mode === "drill") renderDrillMode();
         else if (state.mode === "mock") renderMockMode();
-        else if (state.mode === "cheat") renderCheatMode();
       }
 
-      // Bind global UI events
+      // Global UI bindings
       document.querySelectorAll(".mode-tab").forEach(tab => {
         tab.onclick = () => {
           state.mode = tab.getAttribute("data-mode");
@@ -1694,7 +2050,7 @@
       fBtn.onclick = () => {
         state.showFurigana = !state.showFurigana;
         document.body.classList.toggle("hide-furigana", !state.showFurigana);
-        fBtn.textContent = state.showFurigana ? "假名：顯示" : "假名：隱藏自測";
+        document.getElementById("furiganaText").textContent = state.showFurigana ? "假名：顯示" : "假名：隱藏自測";
         fBtn.classList.toggle("off", !state.showFurigana);
       };
 
@@ -1709,7 +2065,7 @@
       document.getElementById("openCareManual").onclick = () => showCarePopup();
 
       document.getElementById("resetProgressBtn").onclick = () => {
-        if (confirm("確定要清空「已練題數」與「錯題本」紀錄嗎？")) {
+        if (confirm("確定要清空「已練題數」、「掌握度」與「錯題本」紀錄嗎？")) {
           state.doneCount = 0;
           state.wrongIds = [];
           state.masteredIds = [];
