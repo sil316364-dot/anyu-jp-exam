@@ -315,6 +315,16 @@
       gap: 4px;
     }
 
+    .segmented-wrap.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 600px) {
+      .segmented-wrap.cols-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .seg-btn {
       min-height: 44px;
       border: none;
@@ -1175,7 +1185,7 @@
       <div class="mastery-card">
         <div class="mastery-top">
           <span>全範圍核心掌握度</span>
-          <strong id="masteryPct">0% (0/74)</strong>
+          <strong id="masteryPct">0% (0/112)</strong>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="masteryBar"></div>
@@ -1186,19 +1196,19 @@
     <nav class="mode-tabs" aria-label="學習模式">
       <button class="mode-tab active" data-mode="translate" type="button">
         中翻日實戰
-        <span class="tab-sub">42題・盲寫／拼組</span>
+        <span class="tab-sub">48題・盲寫／拼組</span>
       </button>
       <button class="mode-tab" data-mode="workshop" type="button">
         核心句型變通館
         <span class="tab-sub">換詞演練・一看就會</span>
       </button>
       <button class="mode-tab" data-mode="drill" type="button">
-        助詞變化快刷
-        <span class="tab-sub">32題・抓2.5分陷阱</span>
+        快刷特訓
+        <span class="tab-sub">助詞・外來語・抓錯</span>
       </button>
       <button class="mode-tab" data-mode="mock" type="button">
-        模擬考 15 題
-        <span class="tab-sub">仿考卷配分 5%×15</span>
+        仿考卷模擬考
+        <span class="tab-sub">100分全卷／75分中翻日</span>
       </button>
     </nav>
 
@@ -1229,7 +1239,7 @@
     (function () {
       const DATA = window.EXAM_DATA;
       const STORAGE_KEY = "anyu_jp_exam_v2";
-      const TOTAL_BANK = DATA.translations.length + DATA.drills.length;
+      const TOTAL_BANK = DATA.translations.length + DATA.drills.length + DATA.katakanaDrills.length + DATA.judgeDrills.length;
 
       let state = {
         mode: "translate",
@@ -1243,17 +1253,23 @@
         tIndex: 0,
         tQueue: [],
         // Drill filters
+        dSubMode: "grammar", // "grammar" | "katakana" | "judge"
         dLesson: "全部",
         dOnlyWrong: false,
         dIndex: 0,
         dQueue: [],
+        kIndex: 0,
+        kQueue: [],
+        jIndex: 0,
+        jQueue: [],
         // Workshop active slot per card
         wSlots: {},
-        // Mock exam
+        // Mock exam ("full" = 12 katakana 24% + 15 trans 75% + 1 judge 1% = 100%, "trans" = 15 trans 75%)
         mockActive: false,
-        mockList: [],
+        mockType: "full",
+        mockSteps: [], // array of { part: 'katakana'|'translate'|'judge', item }
         mockIndex: 0,
-        mockScores: [],
+        mockResults: [], // array of { part, item, score, max }
         // Persistent stats
         doneCount: 0,
         wrongIds: [],
@@ -1378,6 +1394,22 @@
         });
         state.dQueue = shuffleArray(list);
         state.dIndex = 0;
+
+        let kList = DATA.katakanaDrills.filter(item => {
+          if (state.dLesson !== "全部" && item.lesson !== state.dLesson) return false;
+          if (state.dOnlyWrong && !state.wrongIds.includes(item.id)) return false;
+          return true;
+        });
+        state.kQueue = shuffleArray(kList);
+        state.kIndex = 0;
+
+        let jList = DATA.judgeDrills.filter(item => {
+          if (state.dLesson !== "全部" && item.lesson !== state.dLesson) return false;
+          if (state.dOnlyWrong && !state.wrongIds.includes(item.id)) return false;
+          return true;
+        });
+        state.jQueue = shuffleArray(jList);
+        state.jIndex = 0;
       }
 
       // =====================================================
@@ -1753,58 +1785,218 @@
       }
 
       // =====================================================
-      // MODE 3: 助詞・變化快刷（32題）
+      // MODE 3: 快刷特訓（助詞變化32題 / 外來語24題 / 教授抓錯8題）
       // =====================================================
       function renderDrillMode() {
         const root = document.getElementById("appRoot");
         const lessons = ["全部", "第5課", "第6課", "第7課", "第8課", "第9課"];
 
+        const activeSource =
+          state.dSubMode === "grammar" ? DATA.drills :
+          state.dSubMode === "katakana" ? DATA.katakanaDrills : DATA.judgeDrills;
+
         const filterHtml = `
           <div class="filter-panel">
+            <div class="segmented-wrap cols-3" role="tablist" aria-label="快刷題型">
+              <button class="seg-btn ${state.dSubMode === "grammar" ? "active" : ""}" data-dsub="grammar" type="button">助詞與變化（32題）</button>
+              <button class="seg-btn ${state.dSubMode === "katakana" ? "active" : ""}" data-dsub="katakana" type="button">外來語片假名（24題）</button>
+              <button class="seg-btn ${state.dSubMode === "judge" ? "active" : ""}" data-dsub="judge" type="button">教授抓錯題（8題）</button>
+            </div>
             <div class="filter-row">
               <span class="filter-label">課別</span>
               ${lessons.map(l => `<button class="chip ${state.dLesson === l ? "active" : ""}" data-dlesson="${l}" type="button">${l}</button>`).join("")}
-              <button class="chip wrong-chip ${state.dOnlyWrong ? "active" : ""}" id="dWrongToggle" type="button">只刷錯題 (${DATA.drills.filter(x => state.wrongIds.includes(x.id)).length})</button>
+              <button class="chip wrong-chip ${state.dOnlyWrong ? "active" : ""}" id="dWrongToggle" type="button">只刷錯題 (${activeSource.filter(x => state.wrongIds.includes(x.id)).length})</button>
             </div>
           </div>
         `;
 
-        if (state.dQueue.length === 0) {
+        // --- Sub-mode A: Grammar & Particle Drills ---
+        if (state.dSubMode === "grammar") {
+          if (state.dQueue.length === 0) {
+            root.innerHTML = filterHtml + `
+              <div class="card empty-state">
+                <h3>這區的快刷題目已經清空囉！</h3>
+                <button class="btn btn-primary" id="dResetFilter" type="button" style="max-width:220px;margin-top:8px;">刷全部快刷題</button>
+              </div>
+            `;
+            bindDrillFilterEvents();
+            const rf = document.getElementById("dResetFilter");
+            if (rf) rf.onclick = () => { state.dLesson = "全部"; state.dOnlyWrong = false; rebuildDrillQueue(); render(); };
+            return;
+          }
+
+          const item = state.dQueue[state.dIndex];
           root.innerHTML = filterHtml + `
-            <div class="card empty-state">
-              <h3>這區的快刷題目已經清空囉！</h3>
-              <button class="btn btn-primary" id="dResetFilter" type="button" style="max-width:220px;margin-top:8px;">刷全部快刷題</button>
-            </div>
+            <article class="card" data-lesson="${item.lesson}">
+              <div class="card-accent-bar"></div>
+              <div class="card-meta">
+                <div class="badges">
+                  <span class="badge badge-lesson">${item.lesson}</span>
+                  <span class="badge badge-trap">${item.category}</span>
+                </div>
+                <span class="progress-text">${state.dIndex + 1} / ${state.dQueue.length}</span>
+              </div>
+
+              <div class="drill-q">${item.q}</div>
+
+              <div class="drill-options">
+                ${item.options.map((opt, idx) => `<button class="drill-opt" type="button" data-opt="${idx}">${opt}</button>`).join("")}
+              </div>
+
+              <div class="drill-exp" id="drillExp">
+                <div id="drillExpText"></div>
+                <div class="btn-row" style="margin-top:14px;">
+                  <button class="btn btn-primary" id="drillNextBtn" type="button">下一題</button>
+                </div>
+              </div>
+            </article>
           `;
+
           bindDrillFilterEvents();
-          const rf = document.getElementById("dResetFilter");
-          if (rf) rf.onclick = () => {
-            state.dLesson = "全部"; state.dOnlyWrong = false; rebuildDrillQueue(); render();
+          const optBtns = document.querySelectorAll("[data-opt]");
+          optBtns.forEach(btn => {
+            btn.onclick = () => {
+              const chosen = Number(btn.getAttribute("data-opt"));
+              const isCorrect = chosen === item.ans;
+              optBtns.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === item.ans) b.classList.add("correct");
+                if (idx === chosen && !isCorrect) b.classList.add("wrong");
+              });
+              if (isCorrect) markMastered(item.id);
+              else addWrong(item.id);
+              document.getElementById("drillExpText").innerHTML =
+                `<strong style="color:${isCorrect ? "var(--matcha)" : "var(--red-pen)"}">${isCorrect ? "答對了！" : "差一點，已收進錯題本！"}</strong> ${item.exp}`;
+              document.getElementById("drillExp").classList.add("show");
+              recordAnswerAndMaybeCare(!isCorrect);
+            };
+          });
+          document.getElementById("drillNextBtn").onclick = () => {
+            if (state.dIndex < state.dQueue.length - 1) state.dIndex += 1;
+            else rebuildDrillQueue();
+            render();
           };
           return;
         }
 
-        const item = state.dQueue[state.dIndex];
+        // --- Sub-mode B: Katakana Loanword Drills (仿第一大題 2%×12) ---
+        if (state.dSubMode === "katakana") {
+          if (state.kQueue.length === 0) {
+            root.innerHTML = filterHtml + `
+              <div class="card empty-state">
+                <h3>這區的外來語題目已經清空囉！</h3>
+                <button class="btn btn-primary" id="dResetFilter" type="button" style="max-width:220px;margin-top:8px;">顯示全部外來語</button>
+              </div>
+            `;
+            bindDrillFilterEvents();
+            const rf = document.getElementById("dResetFilter");
+            if (rf) rf.onclick = () => { state.dLesson = "全部"; state.dOnlyWrong = false; rebuildDrillQueue(); render(); };
+            return;
+          }
 
+          const item = state.kQueue[state.kIndex];
+          const shuffledOpts = shuffleArray(item.options);
+
+          root.innerHTML = filterHtml + `
+            <article class="card" data-lesson="${item.lesson}">
+              <div class="card-accent-bar"></div>
+              <div class="card-meta">
+                <div class="badges">
+                  <span class="badge badge-lesson">${item.lesson}</span>
+                  <span class="badge badge-trap">第一大題型・シ/ツ/ソ/ン 辨識</span>
+                </div>
+                <span class="progress-text">${state.kIndex + 1} / ${state.kQueue.length}</span>
+              </div>
+
+              <div class="drill-q">請選出「${item.cn}」完全正確的外來語片假名：</div>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:-10px 0 16px;">特別盯緊「シ／ツ」「ソ／ン」、長音「ー」、小寫促音「ッ」與濁音點！</p>
+
+              <div class="drill-options">
+                ${shuffledOpts.map((opt) => `<button class="drill-opt" type="button" data-kopt="${encodeURIComponent(opt)}" style="font-size:1.18rem;letter-spacing:0.06em;">${opt}</button>`).join("")}
+              </div>
+
+              <div class="drill-exp" id="drillExp">
+                <div id="drillExpText"></div>
+                <div class="btn-row" style="margin-top:14px;">
+                  <button class="btn btn-primary" id="drillNextBtn" type="button">下一題</button>
+                </div>
+              </div>
+            </article>
+          `;
+
+          bindDrillFilterEvents();
+          const optBtns = document.querySelectorAll("[data-kopt]");
+          optBtns.forEach(btn => {
+            btn.onclick = () => {
+              const chosen = decodeURIComponent(btn.getAttribute("data-kopt"));
+              const isCorrect = chosen === item.ans;
+              optBtns.forEach(b => {
+                const val = decodeURIComponent(b.getAttribute("data-kopt"));
+                b.disabled = true;
+                if (val === item.ans) b.classList.add("correct");
+                if (val === chosen && !isCorrect) b.classList.add("wrong");
+              });
+              if (isCorrect) markMastered(item.id);
+              else addWrong(item.id);
+              document.getElementById("drillExpText").innerHTML =
+                `<strong style="color:${isCorrect ? "var(--matcha)" : "var(--red-pen)"}">${isCorrect ? "完全正確！" : `答錯了，正確是「${item.ans}」！`}</strong> ${item.tip}`;
+              document.getElementById("drillExp").classList.add("show");
+              recordAnswerAndMaybeCare(!isCorrect);
+            };
+          });
+          document.getElementById("drillNextBtn").onclick = () => {
+            if (state.kIndex < state.kQueue.length - 1) state.kIndex += 1;
+            else rebuildDrillQueue();
+            render();
+          };
+          return;
+        }
+
+        // --- Sub-mode C: Professor Error-Spotting (仿第三大題：判斷正誤並說明原因) ---
+        if (state.jQueue.length === 0) {
+          root.innerHTML = filterHtml + `
+            <div class="card empty-state">
+              <h3>這區的抓錯題已經清空囉！</h3>
+              <button class="btn btn-primary" id="dResetFilter" type="button" style="max-width:220px;margin-top:8px;">顯示全部抓錯題</button>
+            </div>
+          `;
+          bindDrillFilterEvents();
+          const rf = document.getElementById("dResetFilter");
+          if (rf) rf.onclick = () => { state.dLesson = "全部"; state.dOnlyWrong = false; rebuildDrillQueue(); render(); };
+          return;
+        }
+
+        const item = state.jQueue[state.jIndex];
         root.innerHTML = filterHtml + `
           <article class="card" data-lesson="${item.lesson}">
             <div class="card-accent-bar"></div>
             <div class="card-meta">
               <div class="badges">
                 <span class="badge badge-lesson">${item.lesson}</span>
-                <span class="badge badge-trap">${item.category}</span>
+                <span class="badge badge-trap">第三大題型・判斷正誤並說明原因</span>
               </div>
-              <span class="progress-text">${state.dIndex + 1} / ${state.dQueue.length}</span>
+              <span class="progress-text">${state.jIndex + 1} / ${state.jQueue.length}</span>
             </div>
 
-            <div class="drill-q">${item.q}</div>
+            <div style="font-size:0.9rem;color:var(--ink-muted);font-weight:600;margin-bottom:6px;">${item.context}</div>
+            <div class="cn-prompt" style="font-family:'Noto Sans JP',sans-serif;font-size:1.35rem;margin-top:2px;">${item.sentence}</div>
 
-            <div class="drill-options" id="drillOptions">
-              ${item.options.map((opt, idx) => `<button class="drill-opt" type="button" data-opt="${idx}">${opt}</button>`).join("")}
+            <div class="workspace-box">
+              <div class="workspace-header"><span>先在心裡（或輸入框）想一下：這句對嗎？如果不對，原因要怎麼寫？</span></div>
+              <input type="text" class="type-input" style="min-height:48px;" placeholder="選填：試著寫下你的中文原因說明…" autocomplete="off" />
+            </div>
+
+            <div class="btn-row" id="judgeBtns">
+              <button class="btn" data-judge="true" type="button">正確（OK）</button>
+              <button class="btn btn-primary" data-judge="false" type="button">有錯（NG，看中文標準理由）</button>
             </div>
 
             <div class="drill-exp" id="drillExp">
               <div id="drillExpText"></div>
+              <div class="jp-answer-box" style="margin-top:12px;margin-bottom:0;">
+                <div class="jp-answer-label"><span>正確日文改寫</span></div>
+                <div class="jp-ruby-text" style="font-size:1.22rem;line-height:2.2;">${item.correctionRuby}</div>
+              </div>
               <div class="btn-row" style="margin-top:14px;">
                 <button class="btn btn-primary" id="drillNextBtn" type="button">下一題</button>
               </div>
@@ -1813,37 +2005,33 @@
         `;
 
         bindDrillFilterEvents();
-
-        const optBtns = document.querySelectorAll("[data-opt]");
-        optBtns.forEach(btn => {
+        document.querySelectorAll("[data-judge]").forEach(btn => {
           btn.onclick = () => {
-            const chosen = Number(btn.getAttribute("data-opt"));
-            const isCorrect = chosen === item.ans;
-            optBtns.forEach((b, idx) => {
-              b.disabled = true;
-              if (idx === item.ans) b.classList.add("correct");
-              if (idx === chosen && !isCorrect) b.classList.add("wrong");
-            });
-
+            const chosen = btn.getAttribute("data-judge") === "true";
+            const isCorrect = chosen === item.isCorrect;
+            document.querySelectorAll("[data-judge]").forEach(b => b.disabled = true);
             if (isCorrect) markMastered(item.id);
             else addWrong(item.id);
-
             document.getElementById("drillExpText").innerHTML =
-              `<strong style="color:${isCorrect ? "var(--matcha)" : "var(--red-pen)"}">${isCorrect ? "答對了！" : "差一點，已收進錯題本！"}</strong> ${item.exp}`;
+              `<strong style="color:${isCorrect ? "var(--matcha)" : "var(--red-pen)"}">${isCorrect ? "判斷正確！" : "判斷錯誤，已收入錯題本！"}</strong><br/><strong>考卷標準中文原因寫法：</strong>${item.reason}`;
             document.getElementById("drillExp").classList.add("show");
-
             recordAnswerAndMaybeCare(!isCorrect);
           };
         });
-
         document.getElementById("drillNextBtn").onclick = () => {
-          if (state.dIndex < state.dQueue.length - 1) state.dIndex += 1;
+          if (state.jIndex < state.jQueue.length - 1) state.jIndex += 1;
           else rebuildDrillQueue();
           render();
         };
       }
 
       function bindDrillFilterEvents() {
+        document.querySelectorAll("[data-dsub]").forEach(btn => {
+          btn.onclick = () => {
+            state.dSubMode = btn.getAttribute("data-dsub");
+            render();
+          };
+        });
         document.querySelectorAll("[data-dlesson]").forEach(btn => {
           btn.onclick = () => {
             state.dLesson = btn.getAttribute("data-dlesson");
@@ -1860,18 +2048,33 @@
       }
 
       // =====================================================
-      // MODE 4: 模擬考（15題 × 5% = 75分）
+      // MODE 4: 仿東吳真實考卷模擬考（100分全卷 / 75分純中翻日）
       // =====================================================
-      function startMockExam() {
+      function startMockExam(type) {
         const lessons = ["第5課", "第6課", "第7課", "第8課", "第9課"];
-        let selected = [];
+        let selectedTrans = [];
         lessons.forEach(l => {
           const pool = shuffleArray(DATA.translations.filter(x => x.lesson === l));
-          selected = selected.concat(pool.slice(0, 3));
+          selectedTrans = selectedTrans.concat(pool.slice(0, 3));
         });
-        state.mockList = shuffleArray(selected);
+        selectedTrans = shuffleArray(selectedTrans);
+
+        let steps = [];
+        if (type === "full") {
+          // Part I: 12 Katakana (2% * 12 = 24%)
+          shuffleArray(DATA.katakanaDrills).slice(0, 12).forEach(item => steps.push({ part: "katakana", item }));
+          // Part II: 15 Translations (5% * 15 = 75%)
+          selectedTrans.forEach(item => steps.push({ part: "translate", item }));
+          // Part III: 1 Judge NG (1% * 1 = 1%)
+          shuffleArray(DATA.judgeDrills).slice(0, 1).forEach(item => steps.push({ part: "judge", item }));
+        } else {
+          selectedTrans.forEach(item => steps.push({ part: "translate", item }));
+        }
+
+        state.mockType = type;
+        state.mockSteps = steps;
         state.mockIndex = 0;
-        state.mockScores = [];
+        state.mockResults = [];
         state.mockActive = true;
         render();
       }
@@ -1884,58 +2087,68 @@
             <article class="card">
               <div class="card-accent-bar"></div>
               <div class="badges" style="margin-bottom:12px;">
-                <span class="badge badge-lesson">仿東吳日文考卷</span>
-                <span class="badge badge-trap">5% × 15 題 = 75 分</span>
+                <span class="badge badge-lesson">100% 還原東吳日文考卷</span>
+                <span class="badge badge-trap">24% 外來語 ＋ 75% 中翻日 ＋ 1% 抓錯</span>
               </div>
-              <h2 style="margin:6px 0 12px;color:var(--indigo);font-family:'Shippori Mincho',serif;font-size:1.35rem;">中翻日實戰模擬考</h2>
+              <h2 style="margin:6px 0 12px;color:var(--indigo);font-family:'Shippori Mincho',serif;font-size:1.35rem;">實戰模擬考場</h2>
               <p style="color:var(--ink-muted);margin-top:0;line-height:1.75;">
-                系統會從第 5 課到第 9 課<strong>各隨機抽 3 題（共 15 題）</strong>，完全比照老師考卷配分：每題 5 分、錯 1 處扣 2.5 分、錯 2 處以上扣 5 分。建議拿白紙或開 iPad 分割視窗手寫「漢字＋假名」，寫完再點看解答計分！
+                你可以選擇<strong>完整考卷模式（滿分 100 分）</strong>，完全依照上次真實考卷三大題配分出題；或選擇<strong>純中翻日速考（15 題・75 分制）</strong>。中翻日題目皆從第 5～9 課各抽 3 題，建議搭配紙筆手寫漢字＋假名！
               </p>
               <div class="btn-row" style="margin-top:20px;">
-                <button class="btn btn-primary" id="startMockBtn" type="button">開始 15 題模擬考</button>
+                <button class="btn btn-primary" id="startFullMockBtn" type="button">完整模擬考（28題・滿分100分）</button>
+                <button class="btn" id="startTransMockBtn" type="button">純中翻日速考（15題・75分制）</button>
               </div>
             </article>
           `;
-          document.getElementById("startMockBtn").onclick = startMockExam;
+          document.getElementById("startFullMockBtn").onclick = () => startMockExam("full");
+          document.getElementById("startTransMockBtn").onclick = () => startMockExam("trans");
           return;
         }
 
-        if (state.mockIndex >= state.mockList.length) {
-          const total = state.mockScores.reduce((a, b) => a + b.score, 0);
-          const pct = Math.round((total / 75) * 100);
-          const wrongItems = state.mockScores.filter(s => s.score < 5);
+        // Finished mock exam
+        if (state.mockIndex >= state.mockSteps.length) {
+          const total = state.mockResults.reduce((a, b) => a + b.score, 0);
+          const maxTotal = state.mockResults.reduce((a, b) => a + b.max, 0);
+          const kScore = state.mockResults.filter(r => r.part === "katakana").reduce((a, b) => a + b.score, 0);
+          const tScore = state.mockResults.filter(r => r.part === "translate").reduce((a, b) => a + b.score, 0);
+          const jScore = state.mockResults.filter(r => r.part === "judge").reduce((a, b) => a + b.score, 0);
+          const wrongTrans = state.mockResults.filter(r => r.part === "translate" && r.score < 5);
 
           root.innerHTML = `
             <article class="card">
               <div class="card-accent-bar"></div>
               <div class="score-hero">
                 <div class="badges" style="justify-content:center;margin-bottom:10px;">
-                  <span class="badge badge-basic">模擬考完成！</span>
+                  <span class="badge badge-basic">模擬考完賽成績單</span>
                 </div>
-                <div class="score-big">${total} / 75 分</div>
-                <div class="score-sub">換算百分制：約 ${pct} 分（扣分題目已自動收入錯題本）</div>
+                <div class="score-big">${total} / ${maxTotal} 分</div>
+                ${state.mockType === "full" ? `
+                  <div class="score-sub">一、外來語：<strong>${kScore}/24</strong>　｜　二、中翻日：<strong>${tScore}/75</strong>　｜　三、抓錯：<strong>${jScore}/1</strong></div>
+                ` : `
+                  <div class="score-sub">換算百分制：約 ${Math.round((total / 75) * 100)} 分（扣分題目已自動收入錯題本）</div>
+                `}
               </div>
 
-              ${wrongItems.length > 0 ? `
+              ${wrongTrans.length > 0 ? `
                 <div style="margin-top:16px;">
-                  <div class="section-mini-title">本次扣分題目清單：</div>
-                  ${wrongItems.map(w => `
+                  <div class="section-mini-title">本次中翻日扣分題目（已自動收入錯題本）：</div>
+                  ${wrongTrans.map(w => `
                     <div style="padding:12px 0;border-top:1px solid var(--surface-soft);">
-                      <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">[${w.item.lesson}] ${w.item.cn} <span style="color:var(--red-pen);">(${w.score}分)</span></div>
+                      <div style="font-weight:700;font-size:0.95rem;margin-bottom:4px;">[${w.item.lesson}] ${w.item.cn} <span style="color:var(--red-pen);">(${w.score}/5分)</span></div>
                       <div class="jp-ruby-text" style="font-size:1.08rem;line-height:2.1;">${w.item.jpRuby}</div>
                     </div>
                   `).join("")}
                 </div>
-              ` : `<p style="text-align:center;color:var(--matcha);font-weight:700;">15 題全對！教授看到一定會畫超大個讚！</p>`}
+              ` : `<p style="text-align:center;color:var(--matcha);font-weight:700;">中翻日 15 題全拿滿分！教授看到一定會畫超大個讚！</p>`}
 
               <div class="btn-row" style="margin-top:22px;">
-                <button class="btn btn-primary" id="retryMockBtn" type="button">再考一份全新 15 題</button>
+                <button class="btn btn-primary" id="retryMockBtn" type="button">再考一份全新考卷</button>
                 <button class="btn" id="goWrongBtn" type="button">去錯題本複習</button>
               </div>
             </article>
           `;
 
-          document.getElementById("retryMockBtn").onclick = startMockExam;
+          document.getElementById("retryMockBtn").onclick = () => { state.mockActive = false; render(); };
           document.getElementById("goWrongBtn").onclick = () => {
             state.mode = "translate";
             state.tLesson = "全部";
@@ -1948,22 +2161,123 @@
           return;
         }
 
-        const item = state.mockList[state.mockIndex];
+        const step = state.mockSteps[state.mockIndex];
+        const totalSteps = state.mockSteps.length;
+
+        function finishMockStep(score, max, isWrong) {
+          state.mockResults.push({ part: step.part, item: step.item, score, max });
+          if (isWrong) addWrong(step.item.id);
+          else markMastered(step.item.id);
+
+          state.mockIndex += 1;
+          if (state.mockIndex === totalSteps) {
+            state.doneCount += 1;
+            saveProgress();
+            render();
+            setTimeout(() => {
+              showCarePopup({
+                tag: "管制的模擬考完賽賀禮！",
+                title: "整份模擬考卷都寫完了，超強！",
+                body: "寫完一整份考卷真的超耗腦力，管制命令你現在去喝口水休息一下！不管幾分，錯的地方現在補起來，考試那天一定穩穩過關。",
+                sign: "— 超為你驕傲的 管制"
+              });
+            }, 350);
+          } else {
+            recordAnswerAndMaybeCare(isWrong);
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+
+        // Render Part I: Katakana
+        if (step.part === "katakana") {
+          const item = step.item;
+          const opts = shuffleArray(item.options);
+          root.innerHTML = `
+            <article class="card" data-lesson="${item.lesson}">
+              <div class="card-accent-bar"></div>
+              <div class="card-meta">
+                <div class="badges">
+                  <span class="badge badge-lesson">一、外來語（2%）</span>
+                  <span class="badge badge-topic">${item.lesson}</span>
+                </div>
+                <span class="progress-text">總進度 ${state.mockIndex + 1} / ${totalSteps}</span>
+              </div>
+              <div class="drill-q">請選出「${item.cn}」正確的外來語：</div>
+              <div class="drill-options">
+                ${opts.map(opt => `<button class="drill-opt" type="button" data-mkopt="${encodeURIComponent(opt)}" style="font-size:1.18rem;letter-spacing:0.06em;">${opt}</button>`).join("")}
+              </div>
+            </article>
+          `;
+          document.querySelectorAll("[data-mkopt]").forEach(btn => {
+            btn.onclick = () => {
+              const chosen = decodeURIComponent(btn.getAttribute("data-mkopt"));
+              const ok = chosen === item.ans;
+              finishMockStep(ok ? 2 : 0, 2, !ok);
+            };
+          });
+          return;
+        }
+
+        // Render Part III: Judge NG
+        if (step.part === "judge") {
+          const item = step.item;
+          root.innerHTML = `
+            <article class="card" data-lesson="${item.lesson}">
+              <div class="card-accent-bar"></div>
+              <div class="card-meta">
+                <div class="badges">
+                  <span class="badge badge-trap">三、判斷日語正誤並說明原因（1%）</span>
+                  <span class="badge badge-lesson">${item.lesson}</span>
+                </div>
+                <span class="progress-text">總進度 ${state.mockIndex + 1} / ${totalSteps}</span>
+              </div>
+              <div style="font-size:0.9rem;color:var(--ink-muted);font-weight:600;margin-bottom:6px;">${item.context}</div>
+              <div class="cn-prompt" style="font-family:'Noto Sans JP',sans-serif;font-size:1.32rem;">${item.sentence}</div>
+              <div class="btn-row">
+                <button class="btn" data-mjudge="true" type="button">正確（OK）</button>
+                <button class="btn btn-primary" data-mjudge="false" type="button">有錯（NG）</button>
+              </div>
+              <div class="answer-panel" id="mockJudgePanel">
+                <div class="trap-box"><strong>考卷標準原因：</strong>${item.reason}</div>
+                <div class="jp-answer-box">
+                  <div class="jp-answer-label"><span>正確說法</span></div>
+                  <div class="jp-ruby-text" style="font-size:1.18rem;">${item.correctionRuby}</div>
+                </div>
+                <button class="btn btn-primary" id="mockJudgeDoneBtn" type="button" style="width:100%;">看成績單！</button>
+              </div>
+            </article>
+          `;
+          document.querySelectorAll("[data-mjudge]").forEach(btn => {
+            btn.onclick = () => {
+              const chosen = btn.getAttribute("data-mjudge") === "true";
+              const ok = chosen === item.isCorrect;
+              document.querySelectorAll("[data-mjudge]").forEach(b => b.disabled = true);
+              document.getElementById("mockJudgePanel").classList.add("show");
+              document.getElementById("mockJudgeDoneBtn").onclick = () => finishMockStep(ok ? 1 : 0, 1, !ok);
+            };
+          });
+          return;
+        }
+
+        // Render Part II: Translation (5%)
+        const item = step.item;
+        const transNum = state.mockResults.filter(r => r.part === "translate").length + 1;
         root.innerHTML = `
           <article class="card" data-lesson="${item.lesson}">
             <div class="card-accent-bar"></div>
             <div class="card-meta">
               <div class="badges">
-                <span class="badge badge-lesson">模擬考 ${item.lesson}</span>
-                <span class="badge badge-topic">${item.topic}</span>
+                <span class="badge badge-lesson">二、中翻日 第${transNum}題（5%）</span>
+                <span class="badge badge-topic">${item.lesson}・${item.topic}</span>
               </div>
-              <span class="progress-text">${state.mockIndex + 1} / 15</span>
+              <span class="progress-text">總進度 ${state.mockIndex + 1} / ${totalSteps}</span>
             </div>
 
-            <div class="cn-prompt">${state.mockIndex + 1}. ${item.cn}</div>
+            <div class="cn-prompt">${transNum}. ${item.cn}</div>
 
             <div class="workspace-box">
-              <div class="workspace-header"><span>請盲寫出完整日文（記得檢視每個漢字的假名讀音）</span></div>
+              <div class="workspace-header"><span>請盲寫出完整日文（記得檢查漢字＋假名讀音）</span></div>
               <textarea class="type-input" rows="2" placeholder="選填：在此輸入你的日文翻譯，或寫在紙上…" autocomplete="off"></textarea>
             </div>
 
@@ -1998,28 +2312,7 @@
         document.querySelectorAll("[data-mscore]").forEach(btn => {
           btn.onclick = () => {
             const sc = Number(btn.getAttribute("data-mscore"));
-            state.mockScores.push({ item, score: sc });
-            if (sc < 5) addWrong(item.id);
-            else markMastered(item.id);
-
-            state.mockIndex += 1;
-            if (state.mockIndex === state.mockList.length) {
-              state.doneCount += 1;
-              saveProgress();
-              render();
-              setTimeout(() => {
-                showCarePopup({
-                  tag: "管制的模擬考完賽賀禮！",
-                  title: "整份 15 題模擬考都寫完了，超強！",
-                  body: "寫完一整份模擬考真的超耗腦力，快去喝口水休息一下！不管幾分，錯的地方現在補起來，考試那天一定穩穩過關。",
-                  sign: "— 超為你驕傲的 管制"
-                });
-              }, 350);
-            } else {
-              recordAnswerAndMaybeCare(sc < 5);
-              render();
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }
+            finishMockStep(sc, 5, sc < 5);
           };
         });
       }
